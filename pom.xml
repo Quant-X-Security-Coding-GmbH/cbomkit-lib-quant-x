@@ -97,7 +97,7 @@
         <dependency>
             <groupId>org.sonarsource.go</groupId>
             <artifactId>sonar-go-plugin</artifactId>
-            <version>1.32.0.5128</version>
+            <version>1.49.0.9582</version>
         </dependency>
         <dependency>
             <groupId>org.sonarsource.api.plugin</groupId>
