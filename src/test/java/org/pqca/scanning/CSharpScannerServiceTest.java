@@ -48,10 +48,10 @@ class CSharpScannerServiceTest {
                 new CSharpScannerService(projectDirectory);
         ScanResultDTO scanResult = cSharpScannerService.scan(cSharpModules);
 
-        // check - 21 unique cryptographic assets with 27 total occurrences
+        // check - 22 unique cryptographic assets with 29 total occurrences
         AssertableCBOM assertableCBOM = new AssertableCBOM(scanResult.cbom());
-        assertThat(scanResult.cbom().cycloneDXbom().getComponents()).hasSize(21);
-        assertableCBOM.hasNumberOfDetections(27);
+        assertThat(scanResult.cbom().cycloneDXbom().getComponents()).hasSize(22);
+        assertableCBOM.hasNumberOfDetections(29);
 
         assertThat(
                         assertableCBOM.hasDetectionWithNameAt(

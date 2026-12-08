@@ -59,7 +59,7 @@ class GoScannerServiceTest {
         // check - verify cryptographic assets are detected
         AssertableCBOM assertableCBOM = new AssertableCBOM(scanResult.cbom());
         assertThat(scanResult.cbom().cycloneDXbom().getComponents()).hasSize(28);
-        assertableCBOM.hasNumberOfDetections(69);
+        assertableCBOM.hasNumberOfDetections(73);
 
         assertThat(
                         assertableCBOM.hasDetectionWithNameAt(

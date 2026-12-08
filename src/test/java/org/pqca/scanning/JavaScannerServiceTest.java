@@ -56,7 +56,7 @@ class JavaScannerServiceTest {
 
         // check
         AssertableCBOM assertableCBOM = new AssertableCBOM(scanResult.cbom());
-        assertableCBOM.hasNumberOfDetections(14);
+        assertableCBOM.hasNumberOfDetections(18);
 
         assertThat(
                         assertableCBOM.hasDetectionWithNameAt(
