@@ -78,4 +78,16 @@ class JavaIndexServiceTest {
         assertThat(inputFiles2).hasSize(1);
         assertThat(inputFiles2.getFirst().filename()).isEqualTo("JavaCrypto.java");
     }
+
+    /** Spring's layout: the modules' build files are named after the module, not build.gradle. */
+    @Test
+    void gradleBuildFileNamedAfterModule() throws ClientDisconnected {
+        final JavaIndexService javaIndexService =
+                new JavaIndexService(new File("src/test/testdata/java/gradle-named"));
+        final List<ProjectModule> projectModules = javaIndexService.index(null);
+        assertThat(projectModules)
+                .extracting(ProjectModule::identifier)
+                .containsExactlyInAnyOrder("buildSrc", "crypto");
+        assertThat(javaIndexService.getMainBuildType()).isPresent();
+    }
 }

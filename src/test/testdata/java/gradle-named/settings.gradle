@@ -1,0 +1,3 @@
+rootProject.name = 'demo'
+include 'crypto'
+rootProject.children.each { it.buildFileName = "${it.name}.gradle" }

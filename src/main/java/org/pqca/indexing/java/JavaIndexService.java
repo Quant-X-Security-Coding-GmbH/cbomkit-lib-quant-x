@@ -58,9 +58,30 @@ public final class JavaIndexService extends IndexingService {
             return false;
         }
         final File srcFolder = new File(directory, "src");
-        for (String buildFileName : List.of("pom.xml", "build.gradle", "build.gradle.kts")) {
-            final File file = new File(directory, buildFileName);
-            if (file.exists() && file.isFile() && srcFolder.exists()) {
+        if (!srcFolder.exists()) {
+            return false;
+        }
+        final File pomFile = new File(directory, "pom.xml");
+        return (pomFile.exists() && pomFile.isFile()) || hasGradleBuildFile(directory);
+    }
+
+    /**
+     * Gradle lets a project name its build file freely ({@code buildFileName} in {@code
+     * settings.gradle}). Spring's projects call it {@code <module>.gradle}, e.g. {@code
+     * crypto/spring-security-crypto.gradle}, so any {@code *.gradle} or {@code *.gradle.kts} counts
+     * except the settings and init scripts.
+     */
+    private static boolean hasGradleBuildFile(@Nonnull File directory) {
+        final File[] files = directory.listFiles();
+        if (files == null) {
+            return false;
+        }
+        for (File file : files) {
+            final String name = file.getName();
+            if (file.isFile()
+                    && (name.endsWith(".gradle") || name.endsWith(".gradle.kts"))
+                    && !name.startsWith("settings.")
+                    && !name.startsWith("init.")) {
                 return true;
             }
         }
@@ -78,11 +99,8 @@ public final class JavaIndexService extends IndexingService {
             return JavaBuildType.MAVEN;
         }
         // gradle
-        for (String gradleFileName : List.of("build.gradle", "build.gradle.kts")) {
-            final File gradleFile = new File(directory, gradleFileName);
-            if (gradleFile.exists() && gradleFile.isFile()) {
-                return JavaBuildType.GRADLE;
-            }
+        if (hasGradleBuildFile(directory)) {
+            return JavaBuildType.GRADLE;
         }
         return null;
     }
